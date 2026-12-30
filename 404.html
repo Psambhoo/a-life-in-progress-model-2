@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(() => {
+  const key = "field-notes-night";
+  const root = document.documentElement;
+  function show(on) {
+    root.classList.toggle("night", on);
+    document.querySelectorAll(".lamp").forEach(button => {
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function restore() {
+    try { show(localStorage.getItem(key) === "yes"); }
+    catch { show(root.classList.contains("night")); }
+  }
+  restore();
+  document.addEventListener("DOMContentLoaded", restore);
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("storage", e => { if (e.key === key) restore(); });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let drag, lastRelease = -Infinity;
+  document.addEventListener("pointerdown", e => {
+    const button = e.target.closest(".lamp");
+    if (!button || !e.isPrimary || e.button !== 0) return;
+    button.setPointerCapture(e.pointerId);
+    const cord = button.querySelector(".cord");
+    cord.getAnimations().forEach(a => a.cancel());
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, cord, angle:0};
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag || drag.id !== e.pointerId || reduced.matches) return;
+    drag.angle = Math.max(-34, Math.min(34, (drag.x-e.clientX)*2));
+    const stretch = Math.max(0, Math.min(2, (e.clientY-drag.y)/6));
+    drag.cord.style.transform = 'rotate('+drag.angle+'deg) scaleY('+(1+stretch/17)+')';
+  });
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+    document.addEventListener(type, e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag.cord.style.transform = "";
+      drag.cord.dataset.angle = type === "pointerup" ? drag.angle : 0;
+      if (type === "pointerup") {
+        lastRelease = performance.now();
+        activate(drag.cord.closest(".lamp"));
+      }
+      drag = null;
+    });
+  }
+  function swing(button) {
+    const cord = button.querySelector(".cord");
+    const angle = Number(cord.dataset.angle || 0);
+    cord.dataset.angle = 0;
+    if (reduced.matches || !cord.animate) return;
+    cord.getAnimations().forEach(a => a.cancel());
+    const frames = Array.from({length:81}, (_,i) => {
+      const t = i/60;
+      const a = Math.exp(-3.5*t)*(angle*Math.cos(14*t)+
+        (Math.abs(angle)<8 ? 38 : angle/4)*Math.sin(14*t));
+      return {transform:'rotate('+(i===80 ? 0 : a)+'deg)'};
+    });
+    cord.animate(frames,{duration:1333});
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".lamp")) return;
+    if (e.detail && performance.now()-lastRelease < 650) return;
+    activate(e.target.closest(".lamp"));
+  });
+  function activate(button) {
+    swing(button);
+    const on = !root.classList.contains("night");
+    show(on);
+    try { localStorage.setItem(key, on ? "yes" : "no"); } catch {}
+  }
+})();
+</script><title>Page not found · A Life in Progress</title><meta name="robots" content="noindex"><meta name="description" content="Missing page.">
+<meta property="og:title" content="Page not found · A Life in Progress"><meta property="og:description" content="Missing page."><meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="A Life in Progress" href="https://psambhoo.github.io/a-life-in-progress-model-2/rss.xml"><link rel="stylesheet" href="https://psambhoo.github.io/a-life-in-progress-model-2/paper.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="https://psambhoo.github.io/a-life-in-progress-model-2/index.html">A Life in Progress</a><nav aria-label="Main"><a href="https://psambhoo.github.io/a-life-in-progress-model-2/index.html">Latest</a><a href="https://psambhoo.github.io/a-life-in-progress-model-2/archive.html">Archive</a><a href="https://psambhoo.github.io/a-life-in-progress-model-2/about.html">About</a><button type="button" hidden class="lamp" aria-label="Night reading" title="Tap or pull to switch night reading" aria-pressed="false">
+<span class="wire" aria-hidden="true"></span><span class="bulb" aria-hidden="true"></span><span class="shade" aria-hidden="true"></span><span class="cord" aria-hidden="true"></span></button>
+<a class="subscribe"  href="https://alifeinprogressletters.substack.com/subscribe">Subscribe free on Substack</a></nav></header>
+<main tabindex="-1" id="main"><div class="page"><h1>Page not found</h1><a href="https://psambhoo.github.io/a-life-in-progress-model-2/archive.html">Browse the archive →</a></div></main>
+<footer><span>Daily letters by Prasad Sambhoo</span><a href="https://psambhoo.github.io/a-life-in-progress-model-2/rss.xml">RSS</a></footer></body></html>

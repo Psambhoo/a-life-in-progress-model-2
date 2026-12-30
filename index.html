@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(() => {
+  const key = "field-notes-night";
+  const root = document.documentElement;
+  function show(on) {
+    root.classList.toggle("night", on);
+    document.querySelectorAll(".lamp").forEach(button => {
+      button.hidden = false;
+      button.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function restore() {
+    try { show(localStorage.getItem(key) === "yes"); }
+    catch { show(root.classList.contains("night")); }
+  }
+  restore();
+  document.addEventListener("DOMContentLoaded", restore);
+  window.addEventListener("pageshow", restore);
+  window.addEventListener("storage", e => { if (e.key === key) restore(); });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let drag, lastRelease = -Infinity;
+  document.addEventListener("pointerdown", e => {
+    const button = e.target.closest(".lamp");
+    if (!button || !e.isPrimary || e.button !== 0) return;
+    button.setPointerCapture(e.pointerId);
+    const cord = button.querySelector(".cord");
+    cord.getAnimations().forEach(a => a.cancel());
+    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, cord, angle:0};
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag || drag.id !== e.pointerId || reduced.matches) return;
+    drag.angle = Math.max(-34, Math.min(34, (drag.x-e.clientX)*2));
+    const stretch = Math.max(0, Math.min(2, (e.clientY-drag.y)/6));
+    drag.cord.style.transform = 'rotate('+drag.angle+'deg) scaleY('+(1+stretch/17)+')';
+  });
+  for (const type of ["pointerup","pointercancel","lostpointercapture"]) {
+    document.addEventListener(type, e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      drag.cord.style.transform = "";
+      drag.cord.dataset.angle = type === "pointerup" ? drag.angle : 0;
+      if (type === "pointerup") {
+        lastRelease = performance.now();
+        activate(drag.cord.closest(".lamp"));
+      }
+      drag = null;
+    });
+  }
+  function swing(button) {
+    const cord = button.querySelector(".cord");
+    const angle = Number(cord.dataset.angle || 0);
+    cord.dataset.angle = 0;
+    if (reduced.matches || !cord.animate) return;
+    cord.getAnimations().forEach(a => a.cancel());
+    const frames = Array.from({length:81}, (_,i) => {
+      const t = i/60;
+      const a = Math.exp(-3.5*t)*(angle*Math.cos(14*t)+
+        (Math.abs(angle)<8 ? 38 : angle/4)*Math.sin(14*t));
+      return {transform:'rotate('+(i===80 ? 0 : a)+'deg)'};
+    });
+    cord.animate(frames,{duration:1333});
+  }
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".lamp")) return;
+    if (e.detail && performance.now()-lastRelease < 650) return;
+    activate(e.target.closest(".lamp"));
+  });
+  function activate(button) {
+    swing(button);
+    const on = !root.classList.contains("night");
+    show(on);
+    try { localStorage.setItem(key, on ? "yes" : "no"); } catch {}
+  }
+})();
+</script><title>A Life in Progress</title><link rel="canonical" href="https://psambhoo.github.io/a-life-in-progress-model-2/"><meta property="og:url" content="https://psambhoo.github.io/a-life-in-progress-model-2/"><meta name="description" content="Daily letters by Prasad Sambhoo. On life after graduation, uncertainty, and a quiet moment with Princess.">
+<meta property="og:title" content="A Life in Progress"><meta property="og:description" content="Daily letters by Prasad Sambhoo. On life after graduation, uncertainty, and a quiet moment with Princess."><meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="A Life in Progress" href="rss.xml"><link rel="stylesheet" href="paper.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">A Life in Progress</a><nav aria-label="Main"><a href="index.html" aria-current="page">Latest</a><a href="archive.html">Archive</a><a href="about.html">About</a><button type="button" hidden class="lamp" aria-label="Night reading" title="Tap or pull to switch night reading" aria-pressed="false">
+<span class="wire" aria-hidden="true"></span><span class="bulb" aria-hidden="true"></span><span class="shade" aria-hidden="true"></span><span class="cord" aria-hidden="true"></span></button>
+<a class="subscribe"  href="https://alifeinprogressletters.substack.com/subscribe">Subscribe free on Substack</a></nav></header>
+<main tabindex="-1" id="main"><article class="lead"><div><small class="stamp">No. 001　/　<time datetime="2026-12-29">29 DEC 2026</time></small><h1>A Day of<br><i>Simplicity</i></h1><p>On life after graduation, uncertainty, and a quiet moment with Princess.</p><a class="read" href="https://alifeinprogressletters.substack.com/p/a-day-of-simplicity">Read on Substack</a></div><figure class="sketch"><svg aria-hidden="true" viewBox="0 0 500 350"><circle cx="275" cy="162" r="146" fill="#efad32"/>
+<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4">
+<path d="M17 284 Q210 275 481 283M63 293l249 -3M355 294l80 -2"/>
+<path d="M102 263 Q45 222 104 160 Q190 77 316 148 Q404 178 413 236 Q419 280 355 277 L137 275 Q104 272 105 262" fill="var(--p)"/>
+<path d="M120 262 C69 255 60 215 81 182 L76 115 L134 151 Q153 142 187 153 L238 121 L225 197 Q246 263 165 266Z" fill="var(--p)"/>
+<path d="M102 211q12 12 24 0 M163 211q14 12 26 -1 M139 224l10 0 -5 6Z M144 230q-6 9 -14 4 M144 230q7 10 14 3 M104 228l-57 -6 M101 237l-64 9 M184 230l67 -8M185 238l57 8 M383 222Q359 263 265 253C194 246 182 294 284 286 Q437 287 413 229" fill="var(--p)"/>
+<path d="M122 157l12 21M142 154l8 20M163 154l1 17M248 132l4 31M273 137l-4 35M297 144l-9 26M364 240l10 21M346 248l6 20"/>
+</g></svg><figcaption>↑　Princess<small>Original illustration</small></figcaption></figure></article></main>
+<footer><span>Daily letters by Prasad Sambhoo</span><a href="rss.xml">RSS</a></footer></body></html>
