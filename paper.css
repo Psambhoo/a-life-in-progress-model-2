@@ -35,6 +35,12 @@ figcaption small{display:block;font-size:calc(13*var(--u));margin-top:calc(5*var
 .row{padding:calc(36*var(--u)) 0;border-top:calc(1*var(--u)) solid;align-items:baseline}
 .row h2{font-size:clamp(32px,3.3vw,calc(56*var(--u)))}
 .row p{max-width:44ch;margin:calc(12*var(--u)) 0}
+/* Archive: each letter's illustration as a small sticker tucked under its date stamp (the stamp overlaps it).
+   The picture comes from sketches/NNN.svg; the gold circle in the row is a fallback if that file is missing. */
+.tag{display:grid;justify-items:start;flex:none}
+.tag .stamp{position:relative;z-index:1;background:var(--p)}
+.sticker{--p:#fffcf1;display:block;width:calc(196*var(--u));margin:calc(-13*var(--u)) 0 0 calc(34*var(--u));padding:calc(9*var(--u)) calc(10*var(--u)) calc(6*var(--u));background:var(--p);border:calc(2*var(--u)) solid;border-radius:calc(16*var(--u));transform:rotate(4deg);box-shadow:0 calc(3*var(--u)) calc(9*var(--u)) #20376024}
+.night .sticker{--p:#21385c;box-shadow:0 calc(3*var(--u)) calc(10*var(--u)) #0a142480}
 .page{padding:calc(24*var(--u)) 0 calc(64*var(--u))}
 .prose{max-width:61ch;margin:auto;background:var(--p);line-height:1.72;padding:calc(8*var(--u)) 0}
 .prose h1{font-size:clamp(46px,6vw,calc(88*var(--u)))}
@@ -44,6 +50,7 @@ blockquote{border-left:calc(4*var(--u)) solid #d69820;padding-left:1em;margin:2e
 .turn{margin-top:calc(36*var(--u));flex-wrap:wrap}
 @media(max-width:1000px){header,.row{flex-direction:column;align-items:flex-start;gap:12px}nav{width:100%;justify-content:flex-start}.lead figure{width:42%}}
 @media(max-width:750px){
+.sticker{width:150px;margin:-10px 0 0 26px;padding:7px 8px 5px;border-radius:13px}
 body{width:89%}header{padding:18px 0 6px;gap:5px}.brand{font-size:clamp(30px,9.25vw,48px)}
 nav{justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(12px,3.5vw,15px)}
 .lead{display:block;padding:36px 0}.lead figure{width:92%;max-width:390px;margin:24px auto 0}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350">
+<!-- Letter No. 002: "Morning light", original illustration. The archive shows it as the sticker under the
+     letter's date stamp with <use href="sketches/002.svg#art">. Keep the id "art". -->
+<symbol id="art" viewBox="0 0 500 350">
+<circle cx="275" cy="162" r="146" fill="#efad32"/><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<rect x="205" y="49" width="169" height="146" rx="3" fill="var(--p)"/><path d="M289 49v146M205 126h169"/><path d="M218 117a34 34 0 0 1 65 0" fill="#efad32"/><path d="M224 120h60M242 78l-8-12M273 78l6-13M218 93l-15-8"/>
+<path d="M205 196l-80 72M289 196l-31 79M374 196l45 73" stroke="#d69820" stroke-width="3"/>
+<path d="M31 285h437M85 298l248-3M382 295h52"/>
+<path d="M78 209Q73 177 103 175h304q24 0 24 28v71H75z" fill="var(--p)"/><path d="M77 236h351M108 275v15M399 275v15M84 238v-24q0-14 18-14h20q15 0 15 20v18M379 238v-24q0-14 18-14h17q15 0 15 18"/>
+<path d="M121 192l57-20q13-1 19 14l8 22-69 24z" fill="var(--p)"/><path d="M173 226q56-53 141-25l55 35v36H175q-9-14-2-46z" fill="var(--p)"/><path d="M199 231q50-30 106-16M219 247q51-27 108-14M241 262q42-19 96-13"/>
+</g>
+</symbol>
+<use href="#art" color="#203760" style="--p:#faf4df"/>
+</svg>
