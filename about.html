@@ -59,6 +59,13 @@
       return {transform:'rotate('+(i===80 ? 0 : a)+'deg)'};
     });
     cord.animate(frames,{duration:1333});
+    const hang = button.querySelector(".hang");
+    const push = Math.abs(angle) < 8 ? 2.6 : Math.max(-4, Math.min(4, angle/7));
+    hang.getAnimations().forEach(a => a.cancel());
+    hang.animate(Array.from({length:61}, (_,i) => {
+      const t = i/36;
+      return {transform:'rotate('+(i===60 ? 0 : Math.exp(-2.4*t)*push*Math.sin(7.5*t))+'deg)'};
+    }),{duration:1700});
   }
   document.addEventListener("click", e => {
     if (!e.target.closest(".lamp")) return;
@@ -77,7 +84,23 @@
 <link rel="alternate" type="application/rss+xml" title="A Life in Progress" href="rss.xml"><link rel="stylesheet" href="paper.css"></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header><a class="brand" href="index.html">A Life in Progress</a><nav aria-label="Main"><a href="index.html">Latest</a><a href="archive.html">Archive</a><a href="about.html" aria-current="page">About</a><button type="button" hidden class="lamp" aria-label="Night reading" title="Tap or pull to switch night reading" aria-pressed="false">
-<span class="wire" aria-hidden="true"></span><span class="bulb" aria-hidden="true"></span><span class="shade" aria-hidden="true"></span><span class="cord" aria-hidden="true"></span></button>
+<span class="hang" aria-hidden="true"><span class="glow"></span><svg class="fixture" viewBox="0 0 120 150" focusable="false"><defs>
+<linearGradient id="lamp-brass" x1="0" x2="1"><stop offset="0" stop-color="#6b3f10"/><stop offset=".13" stop-color="#a86d18"/><stop offset=".3" stop-color="#eebd55"/><stop offset=".37" stop-color="#fff1bd"/><stop offset=".45" stop-color="#f0b33c"/><stop offset=".7" stop-color="#c4851b"/><stop offset=".9" stop-color="#8a5414"/><stop offset="1" stop-color="#633a0e"/></linearGradient>
+<linearGradient id="lamp-depth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7d6" stop-opacity=".5"/><stop offset=".4" stop-color="#fff7d6" stop-opacity="0"/><stop offset="1" stop-color="#4a2b07" stop-opacity=".38"/></linearGradient>
+<radialGradient id="lamp-inside" cx=".5" cy="0" r="1"><stop class="in-a" offset="0" stop-color="#f3e8cd"/><stop class="in-b" offset="1" stop-color="#a8936c"/></radialGradient>
+<radialGradient id="lamp-glass" cx=".42" cy=".2" r=".9"><stop offset="0" stop-color="#fffdf3"/><stop offset=".6" stop-color="#ebdfc3"/><stop offset="1" stop-color="#a88d63"/></radialGradient></defs>
+<path class="canopy" d="M45 0H75L71.5 5.5Q60 8.6 48.5 5.5Z" fill="url(#lamp-brass)"/>
+<path d="M60 6V43" stroke="currentColor" stroke-width="2.4"/><path d="M60 6V43" stroke="#fff8e0" stroke-opacity=".3" stroke-width="2.4" stroke-dasharray="1 2"/>
+<rect x="57" y="40" width="6" height="5" rx="1" fill="url(#lamp-brass)"/>
+<path d="M53.5 45h13l1.2 9.5h-15.4Z" fill="url(#lamp-brass)"/><path d="M53.2 48.2h13.6M52.8 51.4h14.4" stroke="#5e370c" stroke-opacity=".55" stroke-width=".7"/>
+<path class="shade" d="M60 54C47 54 41 60 38 72C35 86 24 96 9 101.5Q60 107 111 101.5C96 96 85 86 82 72C79 60 73 54 60 54Z" fill="url(#lamp-brass)"/>
+<path d="M60 54C47 54 41 60 38 72C35 86 24 96 9 101.5Q60 107 111 101.5C96 96 85 86 82 72C79 60 73 54 60 54Z" fill="url(#lamp-depth)"/>
+<path d="M48 59C43.5 64 42.5 79 35 91" fill="none" stroke="#fffbe8" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="60" cy="55" rx="9" ry="2.2" fill="url(#lamp-brass)" stroke="#6b3f10" stroke-width=".5"/>
+<ellipse class="inside" cx="60" cy="101.5" rx="51" ry="4.6" fill="url(#lamp-inside)"/>
+<path class="bulb" d="M49 101.5a11 10 0 0 0 22 0Z" fill="url(#lamp-glass)"/>
+<ellipse cx="60" cy="101.5" rx="51" ry="4.6" fill="none" stroke="#9a5f17" stroke-width="1.6"/>
+<path class="rim" d="M11 102.4Q60 109.4 109 102.4" fill="none" stroke="#ffe08a" stroke-width=".9"/></svg><span class="cord"></span></span></button>
 <a class="subscribe"  href="https://alifeinprogressletters.substack.com/subscribe">Subscribe free on Substack</a></nav></header>
 <main tabindex="-1" id="main"><article class="page"><div class="prose"><h1>Prasad Sambhoo</h1><p>I’m 22 and trying to build a life I’m proud of. I want to write books, build a career at the intersection of law and technology, become stronger, and learn to stand on my own feet. These letters are about what I learn along the way, whether it comes from a book, a conversation, a broken bicycle, or a mistake I didn’t see coming. I’m still figuring things out, and writing is how I make sense of them.</p><p>The letters are intended to be short, daily, and free to read.</p><p>Substack handles free subscriptions and email delivery. You can unsubscribe from any email.</p><a href="archive.html">Browse the archive →</a></div></article></main>
 <footer><span>Daily letters by Prasad Sambhoo</span><a href="rss.xml">RSS</a></footer></body></html>
