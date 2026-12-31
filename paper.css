@@ -53,7 +53,8 @@ nav a{justify-content:center}
 }
 :root.night{--p:#192940;--i:#fff0ce;--dot:#e4ce9524;color-scheme:dark}
 
-/* Hanging brass pendant: tap, press Enter, or pull the chain to switch night reading */
+html{overflow-x:hidden;overflow-x:clip}
+/* Hanging pendant: tap, press Enter, or pull the chain to switch night reading */
 :root{--lamp-w:clamp(108px,9.4vw,150px)}
 .lamp{position:absolute;top:0;right:1.1vw;width:var(--lamp-w);aspect-ratio:4/5;height:auto;background:none;color:inherit;cursor:grab;touch-action:none;user-select:none;border:0;padding:0;overflow:visible;-webkit-tap-highlight-color:transparent}
 .lamp:focus-visible{outline:3px solid currentColor;outline-offset:2px;border-radius:4px}
