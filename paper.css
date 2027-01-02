@@ -101,3 +101,19 @@ html{overflow-x:hidden;overflow-x:clip}
 @media(max-width:750px){footer{display:grid;grid-template-columns:1fr auto;column-gap:16px}.foot-subscribe{order:-1;grid-column:1/-1;justify-self:start;margin:0 0 6px}}
 /* .vh: text that screen readers read but the page doesn't show, e.g. the letter's title inside "Read on Substack". */
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Letter pages (letters/*.html, made by tools/letter-pages.py): the opening of one letter, its picture and a button to read it on Substack. */
+.letter h1{font-size:clamp(44px,5.4vw,calc(86*var(--u)))}
+.letter .opening{margin:calc(22*var(--u)) 0 calc(14*var(--u));max-width:36ch;line-height:1.5}
+.letter .opening p{margin:0;max-width:none}
+.letter .time{margin-bottom:calc(22*var(--u))}
+.letter .read{display:flex;width:max-content}
+.letter figure{width:44%}
+.card svg{--p:#fffcf1;background:var(--p);border:calc(2*var(--u)) solid;border-radius:calc(22*var(--u));padding:calc(16*var(--u)) calc(18*var(--u)) calc(10*var(--u));box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) #20376024;margin-bottom:calc(10*var(--u))}
+.night .card svg{--p:#21385c;box-shadow:0 calc(4*var(--u)) calc(12*var(--u)) #0a142480}
+nav.turn{border-top:calc(1*var(--u)) solid;margin:0 0 calc(40*var(--u));padding-top:calc(12*var(--u));gap:calc(12*var(--u)) calc(24*var(--u))}
+nav.turn a[rel=next]{margin-left:auto;text-align:right}
+nav.turn a[rel=prev]{margin-right:auto}
+.row h2 a{min-height:0;text-decoration:none}
+.row h2 a:hover{text-decoration:underline;text-decoration-thickness:calc(2*var(--u))}
+@media(max-width:750px){.letter figure{width:92%;max-width:390px;margin:28px auto 0}.letter .card{max-width:340px}
+nav.turn{display:flex;flex-direction:column;align-items:flex-start;font-size:14px;width:auto}nav.turn a[rel]{margin:0;text-align:left}}

@@ -1,0 +1,48 @@
+[
+  {
+    "no": "003",
+    "slug": "a-new-year-and-a-new-age-23-years",
+    "title": "A New Year and, a New Age (23 Years Old Now!)",
+    "stamp_date": "2027-01-01",
+    "published": "2027-01-01T18:57:00-08:00",
+    "description": "December 31, 2026 – January 1, 2027",
+    "opening": "Yesterday, I woke up around 9 am to a call from my parents wishing me a happy birthday for the second time because of the time difference back home.",
+    "minutes": 2,
+    "substack": "https://alifeinprogressletters.substack.com/p/a-new-year-and-a-new-age-23-years",
+    "photo": "https://substackcdn.com/image/fetch/$s_!aMjO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdb457a74-2b59-4a36-b766-e3f07d97a001_3024x4032.heic",
+    "photo_alt": "Five friends holding egg tarts from Yummy Bakery",
+    "caption": "Yummy Bakery, Chinatown",
+    "caption_small": "New Year's Eve",
+    "card": "assets/letters/003.jpg"
+  },
+  {
+    "no": "002",
+    "slug": "waking-up",
+    "title": "Waking Up",
+    "stamp_date": "2026-12-30",
+    "published": "2026-12-30T21:33:00-08:00",
+    "description": "On morning sunlight, growing up, and living beyond productivity.",
+    "opening": "Today, waking up on a sofa, I realized that when the sun hits your eyes first thing in the morning, there is nothing better than that.",
+    "minutes": 1,
+    "substack": "https://alifeinprogressletters.substack.com/p/waking-up",
+    "sketch": "002",
+    "caption": "Morning light",
+    "caption_small": "Original illustration",
+    "card": "assets/letters/002.jpg"
+  },
+  {
+    "no": "001",
+    "slug": "a-day-of-simplicity",
+    "title": "A Day of Simplicity",
+    "stamp_date": "2026-12-29",
+    "published": "2026-12-29T21:53:17-08:00",
+    "description": "On life after graduation, uncertainty, and a quiet moment with Princess.",
+    "opening": "How many days had I waited for the time when I would finally be out of school, free!",
+    "minutes": 2,
+    "substack": "https://alifeinprogressletters.substack.com/p/a-day-of-simplicity",
+    "sketch": "001",
+    "caption": "Princess",
+    "caption_small": "Original illustration",
+    "card": "assets/letters/001.jpg"
+  }
+]
