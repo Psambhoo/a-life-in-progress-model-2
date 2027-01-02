@@ -89,3 +89,8 @@ html{overflow-x:hidden;overflow-x:clip}
 @media(max-width:760px){:root{--lamp-w:92px}.lamp{right:1vw}header{padding-right:calc(var(--lamp-w) - 4.5vw + 14px)}nav{gap:12px;flex-wrap:wrap}}
 @media(max-width:620px){nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;font-size:15px}nav a{justify-content:center}.subscribe{grid-column:1/-1;justify-self:center}}
 @media(max-width:530px){:root{--lamp-w:78px}header{padding-right:0}.brand,nav{width:calc(100% - 62px)}.brand{font-size:8vw}.subscribe{margin-right:-62px}.glow{height:78%}}
+/* Archive rows: the letter's first sentence and its reading time, under the description.
+   Both are made by tools/letter-meta.py (see the comment in archive.html). */
+.row .opening{font-style:italic;font-size:.86em;line-height:1.5;border-left:calc(3*var(--u)) solid #d69820;padding-left:.8em;margin-top:calc(16*var(--u))}
+.time{display:inline-flex;align-items:center;gap:.55em}
+.time:before{content:"";width:.7em;height:.7em;border-radius:50%;background:#efad32;flex:none}
