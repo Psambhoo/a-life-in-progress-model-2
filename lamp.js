@@ -6,6 +6,9 @@
   const root = document.documentElement;
   function show(on) {
     root.classList.toggle("night", on);
+    // Match the phone's browser bar to the paper: cream by day, navy at night.
+    const bar = document.querySelector('meta[name="theme-color"]');
+    if (bar) bar.content = on ? "#192940" : "#faf4df";
     document.querySelectorAll(".lamp").forEach(button => {
       button.hidden = false;
       button.setAttribute("aria-pressed", String(on));
