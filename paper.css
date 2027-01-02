@@ -94,3 +94,6 @@ html{overflow-x:hidden;overflow-x:clip}
 .row .opening{font-style:italic;font-size:.86em;line-height:1.5;border-left:calc(3*var(--u)) solid #d69820;padding-left:.8em;margin-top:calc(16*var(--u))}
 .time{display:inline-flex;align-items:center;gap:.55em}
 .time:before{content:"";width:.7em;height:.7em;border-radius:50%;background:#efad32;flex:none}
+/* Footer: a second, quieter way to subscribe at the end of every page (the header link is the first). */
+.foot-subscribe{border-bottom:calc(2*var(--u)) solid #c88b10;text-decoration:none;margin-inline:auto}
+@media(max-width:750px){footer{display:grid;grid-template-columns:1fr auto;column-gap:16px}.foot-subscribe{order:-1;grid-column:1/-1;justify-self:start;margin:0 0 6px}}
