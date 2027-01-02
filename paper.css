@@ -17,8 +17,10 @@ a{color:inherit;display:inline-flex;align-items:center;min-height:calc(44*var(--
 header a{text-decoration:none}
 [aria-current],a:hover{text-decoration:underline}
 a:focus-visible{outline:calc(3*var(--u)) solid var(--i);outline-offset:calc(4*var(--u))}
-.skip{position:absolute;top:-200px;background:var(--p);z-index:2}
-.skip:focus{top:4px}
+.skip{position:absolute;top:-200px;left:0;z-index:3;padding:10px 16px;background:var(--p);border:2px solid;font:15px/1.5 DM,monospace;text-decoration:none}
+.skip:focus{top:8px}
+/* main only takes focus from the skip link (tabindex="-1"), so it needs no outline of its own. */
+main:focus{outline:none}
 .brand,h1,h2{font:500 clamp(32px,4vw,calc(66*var(--u)))/1.04 Fraunces,Georgia,serif;letter-spacing:-.055em;margin:0}
 .subscribe{border-bottom:calc(2*var(--u)) solid #c88b10}
 .lead{padding:clamp(50px,6vw,calc(96*var(--u))) 0;margin-block:auto}
