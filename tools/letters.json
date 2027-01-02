@@ -13,7 +13,21 @@
     "photo_alt": "Five friends holding egg tarts from Yummy Bakery",
     "caption": "Yummy Bakery, Chinatown",
     "caption_small": "New Year's Eve",
-    "card": "assets/letters/003.jpg"
+    "card": "assets/letters/003.jpg",
+    "topics": [
+      {
+        "slug": "growing-up",
+        "name": "Growing up"
+      },
+      {
+        "slug": "milestones",
+        "name": "Milestones"
+      },
+      {
+        "slug": "family-and-friends",
+        "name": "Family and friends"
+      }
+    ]
   },
   {
     "no": "002",
@@ -28,7 +42,17 @@
     "sketch": "002",
     "caption": "Morning light",
     "caption_small": "Original illustration",
-    "card": "assets/letters/002.jpg"
+    "card": "assets/letters/002.jpg",
+    "topics": [
+      {
+        "slug": "growing-up",
+        "name": "Growing up"
+      },
+      {
+        "slug": "slowing-down",
+        "name": "Slowing down"
+      }
+    ]
   },
   {
     "no": "001",
@@ -43,6 +67,16 @@
     "sketch": "001",
     "caption": "Princess",
     "caption_small": "Original illustration",
-    "card": "assets/letters/001.jpg"
+    "card": "assets/letters/001.jpg",
+    "topics": [
+      {
+        "slug": "slowing-down",
+        "name": "Slowing down"
+      },
+      {
+        "slug": "milestones",
+        "name": "Milestones"
+      }
+    ]
   }
 ]

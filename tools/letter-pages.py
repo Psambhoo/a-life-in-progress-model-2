@@ -21,7 +21,8 @@ Fields in letters.json:
   substack (the letter's address), then EITHER sketch ("001" for
   sketches/001.svg) OR photo (the Substack photo address) and photo_alt,
   and caption and caption_small for the words under the picture.
-  Optional: card, a 1200 x 630 picture for link previews (assets/letters/NNN.jpg).
+  Optional: topics, a list of {"slug": "growing-up", "name": "Growing up"}, the
+  same topics as the letter's archive row. Optional: card, a 1200 x 630 picture for link previews (assets/letters/NNN.jpg).
   Without it, previews use the site's own card, assets/share-card.jpg.
 """
 import datetime
@@ -81,6 +82,14 @@ def picture(letter):
             f'<small>{esc(letter["caption_small"])}</small></figcaption></figure>')
 
 
+def topic_links(letter):
+    """The letter's topics, each a link to the archive showing only that topic."""
+    if not letter.get("topics"):
+        return ""
+    items = "".join(f'<li><a href="../archive.html?topic={t["slug"]}">{esc(t["name"])}</a></li>' for t in letter["topics"])
+    return f'<ul class="topic-list" aria-label="Topics">{items}</ul>'
+
+
 def turn(letters, i):
     """Links to the older and newer letter, and back to the archive."""
     links = []
@@ -131,7 +140,7 @@ def page(letters, i, header, footer):
         f'<main tabindex="-1" id="main">{comment}<article class="lead letter"><div>{stamp(letter)}'
         f'<h1>{esc(letter["title"])}</h1><p>{esc(letter["description"])}</p>'
         f'<blockquote class="opening"><p>\u201c{esc(letter["opening"])}\u201d</p></blockquote>'
-        f'<small class="time">{letter["minutes"]} min read</small>'
+        f'<small class="time">{letter["minutes"]} min read</small>{topic_links(letter)}'
         f'<a class="read" href="{esc(letter["substack"])}">Read on Substack<span class="vh">: {esc(letter["title"])}</span></a></div>'
         f'{picture(letter)}</article>{turn(letters, i)}</main>\n' + footer + "</body></html>"
     )
