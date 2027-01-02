@@ -10,11 +10,17 @@
       button.setAttribute("aria-pressed", String(on));
     });
   }
+  // With no saved choice yet, follow the reader's device: dark mode on the phone or computer means night reading.
+  const system = matchMedia("(prefers-color-scheme: dark)");
   function restore() {
-    try { show(localStorage.getItem(key) === "yes"); }
+    try {
+      const saved = localStorage.getItem(key);
+      show(saved ? saved === "yes" : system.matches);
+    }
     catch { show(root.classList.contains("night")); }
   }
   restore();
+  system.addEventListener("change", restore);
   document.addEventListener("DOMContentLoaded", restore);
   window.addEventListener("pageshow", restore);
   window.addEventListener("storage", e => { if (e.key === key) restore(); });
